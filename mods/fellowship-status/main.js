@@ -4,10 +4,10 @@ import { spaces, agents, theme, run, window, keys, setBadge, checking } from "he
 
 // Agent counts by status, most urgent first, in the fellowship mod's words.
 const QUEST = [
-  ["blocked", "awaiting counsel"],
-  ["done", "returned"],
-  ["working", "on the road"],
-  ["idle", "resting"],
+  ["blocked", "等待指示"],
+  ["done", "已归来"],
+  ["working", "在路上"],
+  ["idle", "休整中"],
 ];
 
 const WAITING_STATUS = "blocked";
@@ -21,7 +21,7 @@ export default class WorkspaceStatus extends View {
     const b = keys().find((k) => k.section === "global" && k.action === "app.palette");
     const parts = b && b.keys.endsWith("--") ? [...b.keys.slice(0, -2).split("-"), "-"] : b?.keys.split("-");
     const key = parts && parts.map((p) => mod[p.toLowerCase()] ?? p.toUpperCase()).join("");
-    return key ? `${key}  commands` : "commands";
+    return key ? `${key} 命令` : "命令";
   }
 
   showWaitingOnDock(waiting) {
@@ -43,7 +43,7 @@ export default class WorkspaceStatus extends View {
     this.showWaitingOnDock(list.filter(a => a.status === WAITING_STATUS).length);
     const label = (icon, text) => h_flex().gap(6).items_center().child(svg(`mods/workspace-chrome/${icon}.svg`).size(13)).child(text);
     return h_flex().size_full().px(14).gap(16).items_center().bg(t.chrome).border_t(1).border_color(t.border).text_size(11.8).text_color(t.muted)
-      .child(label(space?.machine ? "server" : "monitor", space?.machine ?? "This computer"))
+      .child(label(space?.machine ? "server" : "monitor", space?.machine ?? "本机"))
       .when(Boolean(space?.branch), el => el.child(label("branch", space.branch)))
       .children(QUEST.map(([status, words]) => [status, words, list.filter(a => a.status === status).length])
         .filter(([, , count]) => count > 0)
@@ -51,7 +51,7 @@ export default class WorkspaceStatus extends View {
           .child(div().size(6).rounded(3).bg(t[status] ?? t.dim))
           .text_color(status === "blocked" ? t.blocked : t.muted)
           .child(`${count} ${words}`)))
-      .when(list.length === 0, el => el.child("The road is quiet"))
+      .when(list.length === 0, el => el.child("路上很安静"))
       .child(div().flex_1())
       .child(div().id("palette").text_color(t.dim).on_click(() => run("app.palette")).child(this.hint(t)));
   }

@@ -59,7 +59,7 @@ Program icons: Claude Code keeps its orange creature, now holding a gold ring. T
 ## Built from
 
 - **Layout:** a clone of `main` 0.1.16 (`layouts/middle-earth.json`). Root keys: `theme`, `ui_font`, `toast`, `titlebar`, `traffic_lights`, `preview` (`layouts/middle-earth.png`, which the settings screen shows).
-- **Shipped mods used as they are:** `workspace-chrome`, `tabs`, `pane`, `files` and `changes`.
+- **Shipped mods, cloned and localized:** `workspace-chrome`, `tabs`, `pane`, `files`, `changes`, `menu`, `new-menu`, `machine-add` and `worktree`, copied from Herdr 0.1.21 as `middle-earth-<name>`; every user-visible string is Chinese. The layout points at the clones and sets `terminal_menu` to `middle-earth-menu`. Herdr's own app-opened screens (Settings, the command palette command list, rename/confirm prompts, Keybinds) stay English.
 - **`fellowship`:** a clone of `agents`.
   - `castFor` assigns the characters, using `shared` / `setShared` and `settings().dark`.
   - `heroSprite` picks the pose. A two-frame swap is two stacked `image()`s whose `opacity` loops linearly from 7 to -6 and from -6 to 7. The over-range values clamp, so each frame stays fully on or fully off for half of the period: a crisp swap instead of a fade.
@@ -85,7 +85,8 @@ Program icons: Claude Code keeps its orange creature, now holding a gold ring. T
   4. Merge `settings.snippet.json` into the home's `settings.json` (the `sounds` keys) and `programs.json` into the home's `programs.json` (the `claude` and `shell` entries), key by key, keeping everything else.
 
   On macOS and Linux, `./install.sh` does all of this and moves anything it replaces to `backups/middle-earth-<time>/`. On Windows, do it by hand.
-- **Version:** built and tested on Herdr 0.1.16, macOS. Linux and Windows follow the code and Herdr's docs, but nobody has tested them.
+- **Chinese localization:** if Herdr renames a mod or a command, update the cloned mods' internal `mod: "middle-earth-..."` references and the layout's `terminal_menu`. The clones only carry `main.js` and `mod.json`; their icons and other assets are read from the shipped `mods/workspace-chrome`, `mods/pane`, `mods/tabs`, `mods/files` and `mods/changes` folders.
+- **Version:** built and tested on Herdr 0.1.16, macOS. This fork's clones come from Herdr 0.1.21 and were checked on Windows 11; Linux is still untested.
 - **Palette keys:** each grid character maps to a color per sprite. Overlays such as smoke, badges and weapons must use keys that the base palette does not use: smoke uses `1` to `6`. Otherwise they recolor a beard or a pack.
 - **Badges** are drawn into the empty top-left 4x5 corner. The generator asserts that the corner is empty.
 - **Program icons and sounds** belong to the person's own files, not to the layout. Herdr reads them from `programs.json` and `settings.json` for every layout.

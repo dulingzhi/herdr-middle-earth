@@ -88,6 +88,14 @@ git pull
 
 The script can run again safely: it backs up what it replaces, as on the first install.
 
+### 中文界面
+
+本 fork 把布局可见的界面文字统一为中文：侧栏（工作区 / 智能体）、智能体卡片与状态词（在路上、休整中、已归来、等待指示、远离家乡、深入荒野、深入魔多）、空间列表、标签栏（文件 / 变更）、窗格头、右键菜单、新建标签菜单、工作树对话框、添加机器对话框和通知文案。
+
+为保证中文随仓库分发，布局使用的 Herdr 自带 mod 已克隆为 `middle-earth-chrome`、`middle-earth-tabs`、`middle-earth-pane`、`middle-earth-files`、`middle-earth-changes`、`middle-earth-menu`、`middle-earth-new-menu`、`middle-earth-machine-add`、`middle-earth-worktree`（Herdr 0.1.21），布局与内部引用均指向克隆版；终端右键菜单通过布局的 `terminal_menu` 指向 `middle-earth-menu`。
+
+Herdr 自己按名字打开的界面无法替换，仍是英文：设置界面（`Ctrl+,`）、命令面板（`Ctrl+Shift+P` 的命令列表）、重命名提示框、确认框和快捷键面板。
+
 ### Windows, or with your agent
 
 Ask your agent: *"Add the Herdr layout at github.com/joaovitorwoliveira/herdr-middle-earth"*. Herdr's `AGENTS.md` tells it how, and `RECIPE.md` lists the extra steps: the themes and the sounds and icons snippets.

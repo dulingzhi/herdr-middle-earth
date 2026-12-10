@@ -14,38 +14,38 @@ const HERO_ICON_SIZE = 28;
 // Herdr's own agent toasts read "<program> finished" or "<program> needs you".
 const AGENT_TOAST = /^(.+) (finished|needs you)$/;
 const QUEST = {
-  finished: { pose: "done", line: "returned from the quest" },
-  "needs you": { pose: "blocked", line: "awaits your counsel" },
+  finished: { pose: "done", line: "远征归来" },
+  "needs you": { pose: "blocked", line: "等待你的指示" },
 };
 // Takes the display name so a variant (e.g. "Gandalf the White") can reuse its hero's lines.
 const HERO_LINES = {
   gandalf: {
-    done: (name) => `${name} arrives precisely when he means to`,
-    blocked: (name) => `${name} will not pass without your word`,
+    done: (name) => `${name} 如约而至`,
+    blocked: (name) => `${name} 不会放行，除非你开口`,
   },
   aragorn: {
-    done: (name) => `${name} has returned, as was foretold`,
-    blocked: (name) => `${name} calls for aid`,
+    done: (name) => `${name} 如预言般归来`,
+    blocked: (name) => `${name} 正在求援`,
   },
   frodo: {
-    done: (name) => `${name}: "It's done."`,
-    blocked: (name) => `${name} does not know the way`,
+    done: (name) => `${name}：“结束了。”`,
+    blocked: (name) => `${name} 不认识路`,
   },
   sam: {
-    done: (name) => `${name}: "Well, I'm back."`,
-    blocked: (name) => `${name} won't go on without you`,
+    done: (name) => `${name}：“我回来了。”`,
+    blocked: (name) => `${name} 没有你就不肯走`,
   },
   legolas: {
-    done: (name) => `${name} has found his mark`,
-    blocked: (name) => `${name} holds fire for your command`,
+    done: (name) => `${name} 已锁定目标`,
+    blocked: (name) => `${name} 待命，等你下令`,
   },
   gimli: {
-    done: (name) => `${name} returned, axe notched`,
-    blocked: (name) => `${name} won't take another step without you`,
+    done: (name) => `${name} 归来，斧刃有缺`,
+    blocked: (name) => `${name} 没有你一步也不肯走`,
   },
   sauron: {
-    done: (name) => `${name}: the Eye is satisfied`,
-    blocked: (name) => `${name}: the Eye turns toward you`,
+    done: (name) => `${name}：魔眼已满足`,
+    blocked: (name) => `${name}：魔眼正望向你`,
   },
 };
 
@@ -147,7 +147,7 @@ export default class Toast extends View {
             .child(div().id("toast-login-copy").flex_none().px(6).py(3).rounded(4).bg(t.raised)
               .text_size(12).text_color(t.foreground).cursor_pointer().hover(s => s.bg(t.hover))
               .on_click((_e, cx) => { cx.stop_propagation(); cx.write_to_clipboard(command); this.copied = true; cx.notify(); })
-              .child(this.copied ? "Copied" : "Copy")))),
+              .child(this.copied ? "已复制" : "复制")))),
       );
   }
 }
