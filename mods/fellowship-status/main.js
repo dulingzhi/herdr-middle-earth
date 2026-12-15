@@ -4,9 +4,9 @@ import { spaces, agents, theme, run, window, keys, setBadge, checking } from "he
 
 // Agent counts by status, most urgent first, in the fellowship mod's words.
 const QUEST = [
-  ["blocked", "等待指示"],
-  ["done", "已归来"],
-  ["working", "在路上"],
+  ["blocked", "等待指令"],
+  ["done", "凯旋"],
+  ["working", "在旅途中"],
   ["idle", "休整中"],
 ];
 
@@ -51,7 +51,7 @@ export default class WorkspaceStatus extends View {
           .child(div().size(6).rounded(3).bg(t[status] ?? t.dim))
           .text_color(status === "blocked" ? t.blocked : t.muted)
           .child(`${count} ${words}`)))
-      .when(list.length === 0, el => el.child("路上很安静"))
+      .when(list.length === 0, el => el.child("艾泽拉斯很安静"))
       .child(div().flex_1())
       .child(div().id("palette").text_color(t.dim).on_click(() => run("app.palette")).child(this.hint(t)));
   }

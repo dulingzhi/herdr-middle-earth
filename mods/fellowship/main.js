@@ -80,32 +80,32 @@ function icon(p, size, color) {
   return p.tint ? svg(p.icon).size(size).flex_none().text_color(color) : image(p.icon).w(size).h(size).flex_none();
 }
 
-const CAST = ["gandalf", "aragorn", "frodo", "sam", "legolas", "gimli"];
+const CAST = ["jaina", "varian", "sylvanas", "thrall", "rexxar", "muradin"];
 // Joins the casting only for agents started while the system is dark.
-const DARK_LORD = "sauron";
+const DARK_LORD = "arthas";
 const STILL_STATES = new Set(["idle", "blocked", "done"]);
-const CAST_KEY = "fellowship.cast";
+const CAST_KEY = "warcraft.cast";
 // Terminal address to the edition it drew, { name, sprite }; the toast mod reads it too.
-const RARE_KEY = "fellowship.rare";
+const RARE_KEY = "warcraft.rare";
 const RARE_NAMES = {
-  gandalf: "Gandalf the White",
-  aragorn: "King Elessar",
-  frodo: "Frodo Elf-friend",
-  sam: "Samwise the Gardener",
-  legolas: "Prince Legolas",
-  gimli: "Gimli of Helm's Deep",
-  sauron: "Annatar",
+  jaina: "大法师吉安娜",
+  varian: "暴风城国王瓦里安",
+  sylvanas: "幽暗城女王希尔瓦娜斯",
+  thrall: "大酋长萨尔",
+  rexxar: "雷克萨·玛瑞克",
+  muradin: "穆拉丁·铜须",
+  arthas: "巫妖王阿尔萨斯",
 };
-const EDITION_NAMES = { rare: RARE_NAMES, sax: { gandalf: "Epic Sax Gandalf" } };
+const EDITION_NAMES = { rare: RARE_NAMES, arcane: { jaina: "奥术吉安娜" } };
 const SPRITE_SIZE = 36;
 const RAIL_SPRITE_SIZE = 28;
-const MOOD = { working: "在路上", idle: "休整中", done: "已归来", blocked: "等待指示" };
+const MOOD = { working: "在旅途中", idle: "休整中", done: "凯旋", blocked: "等待指令" };
 const MINUTE = 60000;
 // Longest first: the first stage the agent has worked past names its mood.
 const ROAD_STAGES = [
-  { after: 60 * MINUTE, mood: "深入魔多" },
-  { after: 30 * MINUTE, mood: "深入荒野" },
-  { after: 10 * MINUTE, mood: "远离家乡" },
+  { after: 60 * MINUTE, mood: "深入冰冠冰川" },
+  { after: 30 * MINUTE, mood: "深入诺森德" },
+  { after: 10 * MINUTE, mood: "远离主城" },
 ];
 const moodOf = (status, workingFor) =>
   status === "working" ? (ROAD_STAGES.find((s) => workingFor >= s.after)?.mood ?? MOOD.working) : (MOOD[status] ?? "");
@@ -116,30 +116,26 @@ const CTX_DANGER = 80;
 const CTX_BAR_HEIGHT = 3;
 const CARD_LINE_HEIGHT = 17;
 const CARD_PADDING_Y = 14;
-const STEP_PERIOD = 800;
-// Loops only ease; swinging far past 0..1 makes the opacity cross over in about one frame, a crisp swap.
-const SWAP_LOW = -6;
-const SWAP_HIGH = 7;
-// Resting is slower than battle: a pipe puff, a lembas bite, the Eye smouldering.
-const IDLE_PERIOD = 1800;
+// Frame-cycled sprites: one visible image at a time, no opacity loop/flicker.
+const STEP_FRAME_MS = 420;
+const IDLE_FRAME_MS = 700;
+const WORK_FRAMES = ["-work", "-3", "-2", "-3"];
+const IDLE_FRAMES = ["-idle", "-idle-3", "-idle-2", "-idle-3"];
 
-function twoFrames(still, second, period, size) {
-  return div().relative().w(size).h(size).flex_none()
-    .child(still.loop("opacity", { from: SWAP_HIGH, to: SWAP_LOW, period, easing: "linear" }))
-    .child(image(`mods/fellowship/sprites/${second}.svg`).absolute().top(0).left(0).w(size).h(size)
-      .loop("opacity", { from: SWAP_LOW, to: SWAP_HIGH, period, easing: "linear" }));
-}
-
-function heroSprite(hero, status, size = SPRITE_SIZE) {
-  const pose = status === "working" ? `${hero}-work` : STILL_STATES.has(status) ? `${hero}-${status}` : hero;
-  const still = image(`mods/fellowship/sprites/${pose}.svg`).w(size).h(size).flex_none();
-  if (status === "working") return twoFrames(still, `${hero}-2`, STEP_PERIOD, size);
-  if (status === "idle") return twoFrames(still, `${hero}-idle-2`, IDLE_PERIOD, size);
-  return still;
+function heroSprite(hero, status, size = SPRITE_SIZE, phase = 0) {
+  const pic = (pose) => image(`mods/fellowship/sprites/${pose}.svg`).w(size).h(size).flex_none();
+  let frames;
+  if (status === "working") frames = WORK_FRAMES;
+  else if (status === "idle") frames = IDLE_FRAMES;
+  else {
+    const pose = STILL_STATES.has(status) ? `${hero}-${status}` : hero;
+    return pic(pose);
+  }
+  return pic(`${hero}${frames[phase % frames.length]}`);
 }
 
 // Each agent keeps the character it got first; a new one takes a random character nobody listed has.
-// Characters retired from the cast are recast. Only a fresh casting may draw a rare or sax edition.
+// Characters retired from the cast are recast. Only a fresh casting may draw a rare edition.
 function castFor(list, all) {
   const stored = shared(CAST_KEY) ?? {};
   const cast = { ...stored };
@@ -181,6 +177,13 @@ export default class Agents extends View {
     if (!this.pendingPins.length) localStorage.removeItem("pins");
     this.migratingPins = new Set();
     cx.timer.every(30000, (cx) => cx.notify());
+    // One shared clock advances sprite phases; no per-agent timers or opacity layers.
+    this.phase = 0;
+    cx.timer.every(STEP_FRAME_MS, (cx) => {
+      if (!agents().some((a) => a.status === "working" || a.status === "idle" || a.status === "done")) return;
+      this.phase = (this.phase + 1) % 4;
+      cx.notify();
+    });
     // Each agent's model and context use, read off its screen: { model, ctx }.
     this.stats = {};
     if (checking()) return;
@@ -336,7 +339,7 @@ export default class Agents extends View {
     const color = t[a.status] ?? t.dim;
     if (a.status === "working") return svg("mods/workspace-chrome/spinner.svg").size(12).mx(1).flex_none().text_color(t.working).spin(900);
     if (a.status === "blocked" && compact) return div().size(14).flex_none().rounded(4).bg(t.blocked + "26").text_size(10.5).font_bold().text_color(t.blocked).flex().items_center().justify_center().child("!");
-    if (a.status === "blocked") return div().flex_none().px(6).h(18).rounded(5).bg(t.blocked + "26").text_size(10.5).font_semibold().text_color(t.blocked).flex().items_center().child("需要你");
+    if (a.status === "blocked") return div().flex_none().px(6).h(18).rounded(5).bg(t.blocked + "26").text_size(10.5).font_semibold().text_color(t.blocked).flex().items_center().child("需要指令");
     // Idle: a ring; done: a dot.
     if (a.status === "idle") return div().size(7).mx(3).flex_none().rounded(4).border(1.5).border_color(t.idle ?? t.dim);
     return div().size(7).mx(3).flex_none().rounded(4).bg(a.status === "done" ? color : t.dim + "00");
@@ -441,7 +444,7 @@ export default class Agents extends View {
           .hover((s) => s.bg(t.hover))
           .when(Boolean(hero), (el) => el.tooltip(edition?.name ?? titleCase(hero ?? "")))
           .on_click(() => run("pane.focus", { pane: a.pane }))
-          .child(h_flex().flex_1().min_w(0).justify_end().child(hero ? heroSprite(edition?.sprite ?? hero, a.status, RAIL_SPRITE_SIZE) : pic))
+          .child(h_flex().flex_1().min_w(0).justify_end().child(hero ? heroSprite(edition?.sprite ?? hero, a.status, RAIL_SPRITE_SIZE, this.phase) : pic))
           .child(h_flex().w(14).flex_none().items_center().justify_center().child(this.status(t, a, true)));
       }
       const when = this.since(a);
@@ -468,7 +471,7 @@ export default class Agents extends View {
       // Without a space header above (priority, pinned) the row names its space.
       const full = byPriority || isPinned;
       const name = full ? a.space_name || label(a) : more ?? (/^\d+$/.test(label(a)) ? a.program?.name || label(a) : label(a));
-      const sprite = hero ? heroSprite(edition?.sprite ?? hero, a.status) : pic;
+      const sprite = hero ? heroSprite(edition?.sprite ?? hero, a.status, SPRITE_SIZE, this.phase) : pic;
       const stat = this.stats[a.address];
       const hasCtx = stat?.ctx != null;
       const place = full ? name : null;

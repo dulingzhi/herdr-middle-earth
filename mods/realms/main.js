@@ -62,7 +62,7 @@ const LAYOUT = "middle-earth";
 
 // The halftone behind the terminals, in the Shire or Mordor version.
 function backdrop() {
-  return { image: `backgrounds/middle-earth/${settings().dark ? "dark" : "light"}.png`, fit: "cover" };
+  return { image: `backgrounds/warcraft/${settings().dark ? "dark" : "light"}.png`, fit: "cover" };
 }
 
 // Each space keeps the realm it got first; a new one takes the first realm no space has.

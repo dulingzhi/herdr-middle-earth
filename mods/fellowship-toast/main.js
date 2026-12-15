@@ -7,45 +7,45 @@ import { v_flex, h_flex } from "gpui-base";
 import { props, closeOverlay, run, theme, shared, exec, window, appHome, checking } from "herdr";
 
 // Written by the fellowship mod: terminal address to character.
-const CAST_KEY = "fellowship.cast";
+const CAST_KEY = "warcraft.cast";
 // Also written by the fellowship mod: terminal address to the edition it drew, { name, sprite }.
-const RARE_KEY = "fellowship.rare";
+const RARE_KEY = "warcraft.rare";
 const HERO_ICON_SIZE = 28;
 // Herdr's own agent toasts read "<program> finished" or "<program> needs you".
 const AGENT_TOAST = /^(.+) (finished|needs you)$/;
 const QUEST = {
-  finished: { pose: "done", line: "远征归来" },
-  "needs you": { pose: "blocked", line: "等待你的指示" },
+  finished: { pose: "done", line: "凯旋归来" },
+  "needs you": { pose: "blocked", line: "等待你的指令" },
 };
-// Takes the display name so a variant (e.g. "Gandalf the White") can reuse its hero's lines.
+// Takes the display name so a variant can reuse its hero's lines.
 const HERO_LINES = {
-  gandalf: {
-    done: (name) => `${name} 如约而至`,
-    blocked: (name) => `${name} 不会放行，除非你开口`,
+  jaina: {
+    done: (name) => `${name}：寒冰已完成指引`,
+    blocked: (name) => `${name}：法阵需要你的指示`,
   },
-  aragorn: {
-    done: (name) => `${name} 如预言般归来`,
-    blocked: (name) => `${name} 正在求援`,
+  varian: {
+    done: (name) => `${name}：为了联盟！`,
+    blocked: (name) => `${name}：国王需要你的命令`,
   },
-  frodo: {
-    done: (name) => `${name}：“结束了。”`,
-    blocked: (name) => `${name} 不认识路`,
+  sylvanas: {
+    done: (name) => `${name}：天灾军团已被击败`,
+    blocked: (name) => `${name}：女妖之王正在等待`,
   },
-  sam: {
-    done: (name) => `${name}：“我回来了。”`,
-    blocked: (name) => `${name} 没有你就不肯走`,
+  thrall: {
+    done: (name) => `${name}：元素之力归于平静`,
+    blocked: (name) => `${name}：大酋长需要你的回应`,
   },
-  legolas: {
-    done: (name) => `${name} 已锁定目标`,
-    blocked: (name) => `${name} 待命，等你下令`,
+  rexxar: {
+    done: (name) => `${name}与伙伴已完成狩猎`,
+    blocked: (name) => `${name}：追踪线索中断，等你指示`,
   },
-  gimli: {
-    done: (name) => `${name} 归来，斧刃有缺`,
-    blocked: (name) => `${name} 没有你一步也不肯走`,
+  muradin: {
+    done: (name) => `${name}：锤子已经落下，任务完成`,
+    blocked: (name) => `${name}：矮人正在等你下令`,
   },
-  sauron: {
-    done: (name) => `${name}：魔眼已满足`,
-    blocked: (name) => `${name}：魔眼正望向你`,
+  arthas: {
+    done: (name) => `${name}：霜之哀伤已满足`,
+    blocked: (name) => `${name}：巫妖王正在注视你`,
   },
 };
 

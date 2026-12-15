@@ -75,7 +75,7 @@ for (const [appearance, t] of Object.entries(THEMES)) {
     const opacity = LAYOUT.terminal_opacity;
     const bg = rgb(t.background);
     const fg = rgb(t.foreground);
-    const path = `backgrounds/middle-earth/${appearance}.png`;
+    const path = `backgrounds/warcraft/${appearance}.png`;
     const { width, height, list } = pixels(path);
     assert.deepEqual([width, height], BACKDROP_SIZE, path);
     const seen = new Map();

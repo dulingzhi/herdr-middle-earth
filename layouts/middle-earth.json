@@ -171,10 +171,10 @@
     }
   ],
   "background": {
-    "image": "backgrounds/middle-earth/light.png",
+    "image": "backgrounds/warcraft/dark.png",
     "fit": "cover"
   },
-  "terminal_opacity": 0.5,
+  "terminal_opacity": 0.35,
   "terminal_padding": [
     14,
     12
@@ -195,5 +195,6 @@
     "dark": "mordor"
   },
   "ui_font": ".SystemUIFont",
-  "preview": "layouts/middle-earth.png"
+  "preview": "layouts/middle-earth.png",
+  "title": "魔兽世界"
 }

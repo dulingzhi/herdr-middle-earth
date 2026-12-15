@@ -1,4 +1,4 @@
-// A random pick among the least-cast characters: every character gets a turn before anyone repeats.
+// A random pick among the least-cast characters.
 export function pickHero(pool, heroes, random = Math.random) {
   const uses = (hero) => heroes.filter((h) => h === hero).length;
   const fewest = Math.min(...pool.map(uses));
@@ -7,11 +7,10 @@ export function pickHero(pool, heroes, random = Math.random) {
 }
 
 export const RARE_CHANCE = 0.1;
-export const SAX_CHANCE = 0.01;
-const SAX_HERO = "gandalf";
+export const ARCANE_CHANCE = 0.01;
+const ARCANE_HERO = "jaina";
 
-// The edition a fresh casting draws: "sax" (Gandalf only, tried first), "rare", or null.
 export function drawEdition(hero, random = Math.random) {
-  if (hero === SAX_HERO && random() < SAX_CHANCE) return "sax";
+  if (hero === ARCANE_HERO && random() < ARCANE_CHANCE) return "arcane";
   return random() < RARE_CHANCE ? "rare" : null;
 }

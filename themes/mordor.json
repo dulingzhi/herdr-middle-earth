@@ -1,8 +1,8 @@
 {
-  "background": "#2b2420",
-  "foreground": "#e4d6c2",
-  "selection": "#5a3a2c",
-  "cursor": "#f07a3a",
+  "background": "#150809",
+  "foreground": "#f0e2c8",
+  "selection": "#8a1e14",
+  "cursor": "#e8662e",
   "ansi": [
     "#3d342e",
     "#d9502e",
@@ -22,14 +22,14 @@
     "#f4ead8"
   ],
   "colors": {
-    "accent": "#e0662e",
-    "chrome": "#33281f",
-    "canvas": "#2f251e",
-    "popover": "#3a2e26",
-    "border": "#563826",
-    "input": "#7a4a2e",
-    "hover": "#3f3027",
-    "selected": "#4f2e1f",
+    "accent": "#ff7a3a",
+    "chrome": "#2a120e",
+    "canvas": "#24100c",
+    "popover": "#3a1a14",
+    "border": "#6a2a20",
+    "input": "#7a3a28",
+    "hover": "#402018",
+    "selected": "#5a1e14",
     "muted": "#c9b8a0",
     "dim": "#a08e76"
   }
